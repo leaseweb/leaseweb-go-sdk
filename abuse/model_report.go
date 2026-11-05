@@ -24,7 +24,7 @@ type Report struct {
 	// The subject of the  report.
 	Subject *string `json:"subject,omitempty"`
 	// The current status of the report.
-	Status *string `json:"status,omitempty"`
+	Status *StatusValue `json:"status,omitempty"`
 	// The date and time the report was reported at.
 	ReportedAt *string `json:"reportedAt,omitempty"`
 	// The date and time the report was last updated.
@@ -130,9 +130,9 @@ func (o *Report) SetSubject(v string) {
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
-func (o *Report) GetStatus() string {
+func (o *Report) GetStatus() StatusValue {
 	if o == nil || IsNil(o.Status) {
-		var ret string
+		var ret StatusValue
 		return ret
 	}
 	return *o.Status
@@ -140,7 +140,7 @@ func (o *Report) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Report) GetStatusOk() (*string, bool) {
+func (o *Report) GetStatusOk() (*StatusValue, bool) {
 	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
@@ -156,8 +156,8 @@ func (o *Report) HasStatus() bool {
 	return false
 }
 
-// SetStatus gets a reference to the given string and assigns it to the Status field.
-func (o *Report) SetStatus(v string) {
+// SetStatus gets a reference to the given StatusValue and assigns it to the Status field.
+func (o *Report) SetStatus(v StatusValue) {
 	o.Status = &v
 }
 

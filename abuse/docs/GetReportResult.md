@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The ID of the abuse report. | [optional] 
 **Subject** | Pointer to **string** | The subject of the report. | [optional] 
-**Status** | Pointer to **string** | The current status of the report. | [optional] 
+**Status** | Pointer to [**StatusValue**](StatusValue.md) | The current status of the report. | [optional] 
 **AbuseType** | Pointer to **string** | The abuse type of the report. | [optional] 
 **Reopened** | Pointer to **bool** | When the report status is open, this indicates if the report was reopened. | [optional] 
 **ReportedAt** | Pointer to **string** | The date and time the report was reported at. | [optional] 
@@ -93,20 +93,20 @@ HasSubject returns a boolean if a field has been set.
 
 ### GetStatus
 
-`func (o *GetReportResult) GetStatus() string`
+`func (o *GetReportResult) GetStatus() StatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *GetReportResult) GetStatusOk() (*string, bool)`
+`func (o *GetReportResult) GetStatusOk() (*StatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *GetReportResult) SetStatus(v string)`
+`func (o *GetReportResult) SetStatus(v StatusValue)`
 
 SetStatus sets Status field to given value.
 

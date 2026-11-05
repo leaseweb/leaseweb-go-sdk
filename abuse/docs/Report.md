@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The ID of the report. | [optional] 
 **Subject** | Pointer to **string** | The subject of the  report. | [optional] 
-**Status** | Pointer to **string** | The current status of the report. | [optional] 
+**Status** | Pointer to [**StatusValue**](StatusValue.md) | The current status of the report. | [optional] 
 **ReportedAt** | Pointer to **string** | The date and time the report was reported at. | [optional] 
 **UpdatedAt** | Pointer to **string** | The date and time the report was last updated. | [optional] 
 **Notifier** | Pointer to **string** | Due to compliance, &#39;REDACTED_FOR_PRIVACY&#39; is the default value. | [optional] [default to "REDACTED_FOR_PRIVACY"]
@@ -86,20 +86,20 @@ HasSubject returns a boolean if a field has been set.
 
 ### GetStatus
 
-`func (o *Report) GetStatus() string`
+`func (o *Report) GetStatus() StatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *Report) GetStatusOk() (*string, bool)`
+`func (o *Report) GetStatusOk() (*StatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *Report) SetStatus(v string)`
+`func (o *Report) SetStatus(v StatusValue)`
 
 SetStatus sets Status field to given value.
 

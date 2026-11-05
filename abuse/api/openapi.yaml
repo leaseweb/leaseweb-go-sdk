@@ -1051,7 +1051,7 @@ components:
           customerId: "10000001"
           id: "000000"
           deadline: 2015-01-01T00:00:00+00:00
-          status: OPEN
+          status: ""
           updatedAt: 2015-01-01T00:00:00+00:00
         - reportedAt: 2015-01-01T00:00:00+00:00
           legalEntityId: "2000"
@@ -1063,7 +1063,7 @@ components:
           customerId: "10000001"
           id: "000000"
           deadline: 2015-01-01T00:00:00+00:00
-          status: OPEN
+          status: ""
           updatedAt: 2015-01-01T00:00:00+00:00
         _metadata:
           offset: 0
@@ -1202,7 +1202,7 @@ components:
         totalMessagesCount: 2
         id: "000005"
         deadline: 2015-01-01T00:00:00+00:00
-        status: OPEN
+        status: ""
         updatedAt: 2015-01-01T00:00:00+00:00
       properties:
         id:
@@ -1214,13 +1214,9 @@ components:
           example: Report description
           type: string
         status:
+          allOf:
+          - $ref: "#/components/schemas/statusValue"
           description: The current status of the report.
-          enum:
-          - OPEN
-          - WAITING
-          - CLOSED
-          example: OPEN
-          type: string
         abuseType:
           description: The abuse type of the report.
           enum:
@@ -1391,7 +1387,7 @@ components:
         customerId: "10000001"
         id: "000000"
         deadline: 2015-01-01T00:00:00+00:00
-        status: OPEN
+        status: ""
         updatedAt: 2015-01-01T00:00:00+00:00
       properties:
         id:
@@ -1403,13 +1399,9 @@ components:
           example: Report description
           type: string
         status:
+          allOf:
+          - $ref: "#/components/schemas/statusValue"
           description: The current status of the report.
-          enum:
-          - OPEN
-          - WAITING
-          - CLOSED
-          example: OPEN
-          type: string
         reportedAt:
           description: The date and time the report was reported at.
           example: 2015-01-01T00:00:00+00:00
