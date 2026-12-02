@@ -6,9 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetDedicatedServer**](OrderingAPI.md#GetDedicatedServer) | **Get** /products/dedicatedServers/{dedicatedServerId} | Get a single dedicated server and its price.
 [**GetDedicatedServerList**](OrderingAPI.md#GetDedicatedServerList) | **Get** /products/dedicatedServers | List available dedicated server configurations.
+[**GetObjectStorage**](OrderingAPI.md#GetObjectStorage) | **Get** /products/objectStorages/{objectStorageId} | Get an Object Storage product and its price.
 [**GetVps**](OrderingAPI.md#GetVps) | **Get** /products/vps/{vpsId} | Get a single VPS and its price.
 [**GetVpsList**](OrderingAPI.md#GetVpsList) | **Get** /products/vps | Get a list of available VPS products and their prices.
 [**OrderDedicatedServer**](OrderingAPI.md#OrderDedicatedServer) | **Post** /products/dedicatedServers/{dedicatedServerId}/order | Dedicated Server ordering.
+[**OrderObjectStorage**](OrderingAPI.md#OrderObjectStorage) | **Post** /products/objectStorages/{objectStorageId}/order | Object Storage ordering.
 [**OrderVps**](OrderingAPI.md#OrderVps) | **Post** /products/vps/{vpsId}/order | VPS ordering.
 
 
@@ -154,6 +156,82 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**DedicatedServerList**](DedicatedServerList.md)
+
+### Authorization
+
+[X-LSW-Auth](../README.md#X-LSW-Auth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetObjectStorage
+
+> ObjectStorage GetObjectStorage(ctx, objectStorageId).Location(location).StorageQuantity(storageQuantity).ContractTerm(contractTerm).Execute()
+
+Get an Object Storage product and its price.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/leaseweb/leaseweb-go-sdk/ordering"
+)
+
+func main() {
+	objectStorageId := "reserved" // string | The Object Storage product: `reserved` or `onDemand`
+	location := openapiclient.objectStorageLocation("AMS-01") // ObjectStorageLocation | 
+	storageQuantity := int32(56) // int32 |  (optional) (default to 500)
+	contractTerm := openapiclient.objectStorageContractTerm("1_MONTH") // ObjectStorageContractTerm |  (optional) (default to "1_MONTH")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OrderingAPI.GetObjectStorage(context.Background(), objectStorageId).Location(location).StorageQuantity(storageQuantity).ContractTerm(contractTerm).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OrderingAPI.GetObjectStorage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetObjectStorage`: ObjectStorage
+	fmt.Fprintf(os.Stdout, "Response from `OrderingAPI.GetObjectStorage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**objectStorageId** | **string** | The Object Storage product: &#x60;reserved&#x60; or &#x60;onDemand&#x60; | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetObjectStorageRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **location** | [**ObjectStorageLocation**](ObjectStorageLocation.md) |  | 
+ **storageQuantity** | **int32** |  | [default to 500]
+ **contractTerm** | [**ObjectStorageContractTerm**](ObjectStorageContractTerm.md) |  | [default to &quot;1_MONTH&quot;]
+
+### Return type
+
+[**ObjectStorage**](ObjectStorage.md)
 
 ### Authorization
 
@@ -376,6 +454,78 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **orderDedicatedServerOpts** | [**OrderDedicatedServerOpts**](OrderDedicatedServerOpts.md) |  | 
+
+### Return type
+
+[**Order**](Order.md)
+
+### Authorization
+
+[X-LSW-Auth](../README.md#X-LSW-Auth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## OrderObjectStorage
+
+> Order OrderObjectStorage(ctx, objectStorageId).OrderObjectStorageOpts(orderObjectStorageOpts).Execute()
+
+Object Storage ordering.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/leaseweb/leaseweb-go-sdk/ordering"
+)
+
+func main() {
+	objectStorageId := "reserved" // string | The Object Storage product: `reserved` or `onDemand`
+	orderObjectStorageOpts := *openapiclient.NewOrderObjectStorageOpts(openapiclient.objectStorageLocation("AMS-01")) // OrderObjectStorageOpts |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OrderingAPI.OrderObjectStorage(context.Background(), objectStorageId).OrderObjectStorageOpts(orderObjectStorageOpts).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OrderingAPI.OrderObjectStorage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `OrderObjectStorage`: Order
+	fmt.Fprintf(os.Stdout, "Response from `OrderingAPI.OrderObjectStorage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**objectStorageId** | **string** | The Object Storage product: &#x60;reserved&#x60; or &#x60;onDemand&#x60; | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiOrderObjectStorageRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **orderObjectStorageOpts** | [**OrderObjectStorageOpts**](OrderObjectStorageOpts.md) |  | 
 
 ### Return type
 

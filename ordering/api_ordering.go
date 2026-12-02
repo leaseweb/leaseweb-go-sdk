@@ -54,6 +54,29 @@ type OrderingAPI interface {
 	GetDedicatedServerListExecute(r ApiGetDedicatedServerListRequest) (*DedicatedServerList, *http.Response, error)
 
 	/*
+	GetObjectStorage Get an Object Storage product and its price.
+
+	Get an Object Storage product and its price.
+
+Object Storage comes in two products:
+
+- `reserved`: a fixed storage capacity for a contract term. Choose the capacity with `storageQuantity` and the term with `contractTerm`. Longer terms have a discount.
+- `onDemand`: no fixed capacity and no contract term. You only pay for usage, so `storageQuantity` and `contractTerm` are not accepted.
+
+Usage (stored data, outgoing traffic and API calls) is billed on top of the total, at the prices listed in `price.usagePrices`.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param objectStorageId The Object Storage product: `reserved` or `onDemand`
+	@return ApiGetObjectStorageRequest
+	*/
+	GetObjectStorage(ctx context.Context, objectStorageId string) ApiGetObjectStorageRequest
+
+	// GetObjectStorageExecute executes the request
+	//  @return ObjectStorage
+	GetObjectStorageExecute(r ApiGetObjectStorageRequest) (*ObjectStorage, *http.Response, error)
+
+	/*
 	GetVps Get a single VPS and its price.
 
 	Get a single VPS and its price.
@@ -101,6 +124,28 @@ Pass `dryRun` to check an order without placing it. The request is validated the
 	// OrderDedicatedServerExecute executes the request
 	//  @return Order
 	OrderDedicatedServerExecute(r ApiOrderDedicatedServerRequest) (*Order, *http.Response, error)
+
+	/*
+	OrderObjectStorage Object Storage ordering.
+
+	The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
+
+You can only order in locations that belong to your Leaseweb entity.
+
+`storageQuantity` and `contractTerm` are only accepted for `reserved`. Ordering `onDemand` with either of them returns 400.
+
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param objectStorageId The Object Storage product: `reserved` or `onDemand`
+	@return ApiOrderObjectStorageRequest
+	*/
+	OrderObjectStorage(ctx context.Context, objectStorageId string) ApiOrderObjectStorageRequest
+
+	// OrderObjectStorageExecute executes the request
+	//  @return Order
+	OrderObjectStorageExecute(r ApiOrderObjectStorageRequest) (*Order, *http.Response, error)
 
 	/*
 	OrderVps VPS ordering.
@@ -521,6 +566,232 @@ func (a *OrderingAPIService) GetDedicatedServerListExecute(r ApiGetDedicatedServ
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetObjectStorageRequest struct {
+	ctx context.Context
+	ApiService OrderingAPI
+	objectStorageId string
+	location *ObjectStorageLocation
+	storageQuantity *int32
+	contractTerm *ObjectStorageContractTerm
+}
+
+func (r ApiGetObjectStorageRequest) Location(location ObjectStorageLocation) ApiGetObjectStorageRequest {
+	r.location = &location
+	return r
+}
+
+func (r ApiGetObjectStorageRequest) StorageQuantity(storageQuantity int32) ApiGetObjectStorageRequest {
+	r.storageQuantity = &storageQuantity
+	return r
+}
+
+func (r ApiGetObjectStorageRequest) ContractTerm(contractTerm ObjectStorageContractTerm) ApiGetObjectStorageRequest {
+	r.contractTerm = &contractTerm
+	return r
+}
+
+func (r ApiGetObjectStorageRequest) Execute() (*ObjectStorage, *http.Response, error) {
+	return r.ApiService.GetObjectStorageExecute(r)
+}
+
+/*
+GetObjectStorage Get an Object Storage product and its price.
+
+Get an Object Storage product and its price.
+
+Object Storage comes in two products:
+
+- `reserved`: a fixed storage capacity for a contract term. Choose the capacity with `storageQuantity` and the term with `contractTerm`. Longer terms have a discount.
+- `onDemand`: no fixed capacity and no contract term. You only pay for usage, so `storageQuantity` and `contractTerm` are not accepted.
+
+Usage (stored data, outgoing traffic and API calls) is billed on top of the total, at the prices listed in `price.usagePrices`.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param objectStorageId The Object Storage product: `reserved` or `onDemand`
+ @return ApiGetObjectStorageRequest
+*/
+func (a *OrderingAPIService) GetObjectStorage(ctx context.Context, objectStorageId string) ApiGetObjectStorageRequest {
+	return ApiGetObjectStorageRequest{
+		ApiService: a,
+		ctx: ctx,
+		objectStorageId: objectStorageId,
+	}
+}
+
+// Execute executes the request
+//  @return ObjectStorage
+func (a *OrderingAPIService) GetObjectStorageExecute(r ApiGetObjectStorageRequest) (*ObjectStorage, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ObjectStorage
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrderingAPIService.GetObjectStorage")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/products/objectStorages/{objectStorageId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"objectStorageId"+"}", url.PathEscape(parameterValueToString(r.objectStorageId, "objectStorageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.location == nil {
+		return localVarReturnValue, nil, reportError("location is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "location", r.location, "form", "")
+	if r.storageQuantity != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "storageQuantity", r.storageQuantity, "form", "")
+	} else {
+		var defaultValue int32 = 500
+		parameterAddToHeaderOrQuery(localVarQueryParams, "storageQuantity", defaultValue, "form", "")
+		r.storageQuantity = &defaultValue
+	}
+	if r.contractTerm != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "contractTerm", r.contractTerm, "form", "")
+	} else {
+		var defaultValue ObjectStorageContractTerm = "1_MONTH"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "contractTerm", defaultValue, "form", "")
+		r.contractTerm = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["X-LSW-Auth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-LSW-Auth"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResult
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1109,6 +1380,203 @@ func (a *OrderingAPIService) OrderDedicatedServerExecute(r ApiOrderDedicatedServ
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiOrderObjectStorageRequest struct {
+	ctx context.Context
+	ApiService OrderingAPI
+	objectStorageId string
+	orderObjectStorageOpts *OrderObjectStorageOpts
+}
+
+func (r ApiOrderObjectStorageRequest) OrderObjectStorageOpts(orderObjectStorageOpts OrderObjectStorageOpts) ApiOrderObjectStorageRequest {
+	r.orderObjectStorageOpts = &orderObjectStorageOpts
+	return r
+}
+
+func (r ApiOrderObjectStorageRequest) Execute() (*Order, *http.Response, error) {
+	return r.ApiService.OrderObjectStorageExecute(r)
+}
+
+/*
+OrderObjectStorage Object Storage ordering.
+
+The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
+
+You can only order in locations that belong to your Leaseweb entity.
+
+`storageQuantity` and `contractTerm` are only accepted for `reserved`. Ordering `onDemand` with either of them returns 400.
+
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param objectStorageId The Object Storage product: `reserved` or `onDemand`
+ @return ApiOrderObjectStorageRequest
+*/
+func (a *OrderingAPIService) OrderObjectStorage(ctx context.Context, objectStorageId string) ApiOrderObjectStorageRequest {
+	return ApiOrderObjectStorageRequest{
+		ApiService: a,
+		ctx: ctx,
+		objectStorageId: objectStorageId,
+	}
+}
+
+// Execute executes the request
+//  @return Order
+func (a *OrderingAPIService) OrderObjectStorageExecute(r ApiOrderObjectStorageRequest) (*Order, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *Order
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrderingAPIService.OrderObjectStorage")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/products/objectStorages/{objectStorageId}/order"
+	localVarPath = strings.Replace(localVarPath, "{"+"objectStorageId"+"}", url.PathEscape(parameterValueToString(r.objectStorageId, "objectStorageId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.orderObjectStorageOpts
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["X-LSW-Auth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-LSW-Auth"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResult
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ErrorResult

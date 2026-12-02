@@ -1157,6 +1157,299 @@ paths:
       summary: VPS ordering.
       tags:
       - ordering
+  /products/objectStorages/{objectStorageId}:
+    get:
+      description: |
+        Get an Object Storage product and its price.
+
+        Object Storage comes in two products:
+
+        - `reserved`: a fixed storage capacity for a contract term. Choose the capacity with `storageQuantity` and the term with `contractTerm`. Longer terms have a discount.
+        - `onDemand`: no fixed capacity and no contract term. You only pay for usage, so `storageQuantity` and `contractTerm` are not accepted.
+
+        Usage (stored data, outgoing traffic and API calls) is billed on top of the total, at the prices listed in `price.usagePrices`.
+      operationId: getObjectStorage
+      parameters:
+      - description: "The Object Storage product: `reserved` or `onDemand`"
+        example: reserved
+        explode: false
+        in: path
+        name: objectStorageId
+        required: true
+        schema:
+          enum:
+          - reserved
+          - onDemand
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: location
+        required: true
+        schema:
+          $ref: "#/components/schemas/objectStorageLocation"
+        style: form
+      - explode: true
+        in: query
+        name: storageQuantity
+        required: false
+        schema:
+          $ref: "#/components/schemas/storageQuantity"
+        style: form
+      - explode: true
+        in: query
+        name: contractTerm
+        required: false
+        schema:
+          $ref: "#/components/schemas/objectStorageContractTerm"
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                configurationOptions:
+                  storageQuantity:
+                    minimum: 500
+                    maximum: 1000000
+                    step: 100
+                    unit: GB
+                description: "Leaseweb Object Storage Reserved provides consistent\
+                  \ storage capacity for large data volumes, with lower prices when\
+                  \ you commit for longer."
+                id: reserved
+                location:
+                - AMS-01
+                - FRA-01
+                - LON-01
+                - MTL-02
+                - SIN-01
+                - WDC-02
+                name: Object Storage - Reserved
+                price:
+                  currency: EUR
+                  setupFee: 0
+                  total: 7.43
+                  contractTerm: 1_MONTH
+                  contractTerms:
+                  - key: 1_MONTH
+                    description: 1 month
+                    discountText: 0%
+                    discountValue: 0
+                    total: 7.43
+                  - key: 3_MONTHS
+                    description: 3 months
+                    discountText: -3%
+                    discountValue: -3
+                    total: 7.21
+                  - key: 6_MONTHS
+                    description: 6 months
+                    discountText: -5%
+                    discountValue: -5
+                    total: 7.06
+                  - key: 1_YEAR
+                    description: 1 year
+                    discountText: -10%
+                    discountValue: -10
+                    total: 6.69
+                  - key: 2_YEARS
+                    description: 2 years
+                    discountText: -20%
+                    discountValue: -20
+                    total: 5.94
+                  - key: 3_YEARS
+                    description: 3 years
+                    discountText: -25%
+                    discountValue: -25
+                    total: 5.57
+                  billingCycle: 1_MONTH
+                  usagePrices:
+                  - description: "Usage: Object Storage per GB/Month"
+                    price: 0.01733
+                    currency: EUR
+                  - description: "Usage: Transfer Out per GB/Month"
+                    price: 0.0022
+                    currency: EUR
+                  - description: "API calls (PUT, COPY, POST, LIST) x1000"
+                    price: 0.00382
+                    currency: EUR
+                  - description: "API calls (GET, SELECT and other) x1000"
+                    price: 3.1E-4
+                    currency: EUR
+                storageQuantity: 500
+              schema:
+                $ref: "#/components/schemas/objectStorage"
+          description: Ok.
+        "400":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "400"
+                errorDetails: {}
+                errorMessage: The API could not interpret your request correctly.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Bad Request.
+        "401":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "401"
+                errorMessage: You are not authorized to view this resource.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Not Authorized.
+        "403":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "403"
+                errorMessage: Access to the requested resource is forbidden.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Forbidden.
+        "404":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "404"
+                errorMessage: Resource not found
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Not Found.
+        "500":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "500"
+                errorMessage: '''The API could not handle your request at this time.'
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Internal Server Error.
+        "503":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "503"
+                errorMessage: The API is not available at the moment.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Service Unavailable.
+      summary: Get an Object Storage product and its price.
+      tags:
+      - ordering
+  /products/objectStorages/{objectStorageId}/order:
+    post:
+      description: |
+        The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
+
+        You can only order in locations that belong to your Leaseweb entity.
+
+        `storageQuantity` and `contractTerm` are only accepted for `reserved`. Ordering `onDemand` with either of them returns 400.
+
+        Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
+      operationId: orderObjectStorage
+      parameters:
+      - description: "The Object Storage product: `reserved` or `onDemand`"
+        example: reserved
+        explode: false
+        in: path
+        name: objectStorageId
+        required: true
+        schema:
+          enum:
+          - reserved
+          - onDemand
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              contractTerm: 1_YEAR
+              location: AMS-01
+              storageQuantity: 1000
+            schema:
+              $ref: "#/components/schemas/orderObjectStorageOpts"
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                orderId: 44011723
+              schema:
+                $ref: "#/components/schemas/order"
+          description: Created.
+        "400":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "400"
+                errorDetails: {}
+                errorMessage: The API could not interpret your request correctly.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Bad Request.
+        "401":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "401"
+                errorMessage: You are not authorized to view this resource.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Not Authorized.
+        "403":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "403"
+                errorMessage: Access to the requested resource is forbidden.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Forbidden.
+        "404":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "404"
+                errorMessage: Resource not found
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Not Found.
+        "500":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "500"
+                errorMessage: '''The API could not handle your request at this time.'
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Internal Server Error.
+        "503":
+          content:
+            application/json:
+              example:
+                correlationId: 289346a1-3eaf-4da4-b707-62ef12eb08be
+                errorCode: "503"
+                errorMessage: The API is not available at the moment.
+              schema:
+                $ref: "#/components/schemas/errorResult"
+          description: Service Unavailable.
+      summary: Object Storage ordering.
+      tags:
+      - ordering
 components:
   parameters:
     limit:
@@ -1197,6 +1490,19 @@ components:
       name: vpsId
       required: true
       schema:
+        type: string
+      style: simple
+    objectStorageId:
+      description: "The Object Storage product: `reserved` or `onDemand`"
+      example: reserved
+      explode: false
+      in: path
+      name: objectStorageId
+      required: true
+      schema:
+        enum:
+        - reserved
+        - onDemand
         type: string
       style: simple
   responses:
@@ -1963,6 +2269,128 @@ components:
       required:
       - location
       type: object
+    objectStorageLocation:
+      description: The datacenter location
+      enum:
+      - AMS-01
+      - FRA-01
+      - LON-01
+      - MTL-02
+      - SIN-01
+      - WDC-02
+      example: AMS-01
+      type: string
+    storageQuantity:
+      default: 500
+      description: "Reserved storage capacity in GB, a multiple of 100 between 500\
+        \ and 1000000. Only for `reserved`."
+      example: 1000
+      maximum: 1000000
+      minimum: 500
+      multipleOf: 100
+      type: integer
+    objectStorageContractTerm:
+      default: 1_MONTH
+      description: Order contract term. Only for `reserved`.
+      enum:
+      - 1_MONTH
+      - 3_MONTHS
+      - 6_MONTHS
+      - 1_YEAR
+      - 2_YEARS
+      - 3_YEARS
+      example: 1_YEAR
+      type: string
+    objectStorage:
+      example:
+        storageQuantity: 0
+        price:
+          usagePrices:
+          - price: 3.616076749251911
+            description: description
+            currency: currency
+          - price: 3.616076749251911
+            description: description
+            currency: currency
+          contractTerms:
+          - total: 9.301444243932576
+            description: description
+            discountValue: 7.061401241503109
+            key: 1_MONTH
+            discountText: discountText
+          - total: 9.301444243932576
+            description: description
+            discountValue: 7.061401241503109
+            key: 1_MONTH
+            discountText: discountText
+          total: 2.3021358869347655
+          billingCycle: 1_MONTH
+          contractTerm: 1_MONTH
+          currency: currency
+          setupFee: 5.637376656633329
+        name: name
+        description: description
+        location:
+        - location
+        - location
+        configurationOptions:
+          storageQuantity:
+            unit: unit
+            maximum: 1
+            step: 5
+            minimum: 6
+        id: reserved
+      properties:
+        id:
+          description: Id of the Object Storage product
+          enum:
+          - reserved
+          - onDemand
+          type: string
+        name:
+          description: Name of the Object Storage product
+          type: string
+        description:
+          description: Description of the Object Storage product
+          type: string
+        location:
+          description: "All locations where the Object Storage product is available,\
+            \ regardless of the API key's entity"
+          items:
+            type: string
+          type: array
+        storageQuantity:
+          description: Selected storage capacity in GB. Only for `reserved`.
+          type: integer
+        configurationOptions:
+          $ref: "#/components/schemas/objectStorageConfigurationOptions"
+        price:
+          $ref: "#/components/schemas/objectStoragePrice"
+      type: object
+    orderObjectStorageOpts:
+      properties:
+        location:
+          $ref: "#/components/schemas/objectStorageLocation"
+        storageQuantity:
+          default: 500
+          description: "Reserved storage capacity in GB, a multiple of 100 between\
+            \ 500 and 1000000. Only for `reserved`."
+          example: 1000
+          maximum: 1000000
+          minimum: 500
+          multipleOf: 100
+          type: integer
+        contractTerm:
+          $ref: "#/components/schemas/objectStorageContractTerm"
+        dryRun:
+          default: false
+          description: "Validates the order and reports whether it would be accepted,\
+            \ without creating a contract. Nothing is ordered and nothing is charged."
+          example: true
+          type: boolean
+      required:
+      - location
+      type: object
     cpu:
       description: CPU info of the server
       example:
@@ -2346,6 +2774,161 @@ components:
             $ref: "#/components/schemas/vpsConfigurationOption"
           type: array
       title: configurationOptions
+      type: object
+    objectStorageStorageQuantityOption:
+      description: Accepted storage capacity range
+      example:
+        unit: unit
+        maximum: 1
+        step: 5
+        minimum: 6
+      properties:
+        minimum:
+          description: Smallest storage capacity
+          type: integer
+        maximum:
+          description: Largest storage capacity
+          type: integer
+        step:
+          description: The storage capacity must be a multiple of this value
+          type: integer
+        unit:
+          description: Unit of the storage capacity
+          type: string
+      title: objectStorageStorageQuantityOption
+      type: object
+    objectStorageConfigurationOptions:
+      description: Available configuration options. Only for `reserved`.
+      example:
+        storageQuantity:
+          unit: unit
+          maximum: 1
+          step: 5
+          minimum: 6
+      properties:
+        storageQuantity:
+          $ref: "#/components/schemas/objectStorageStorageQuantityOption"
+      title: objectStorageConfigurationOptions
+      type: object
+    objectStorageContractTermItem:
+      example:
+        total: 9.301444243932576
+        description: description
+        discountValue: 7.061401241503109
+        key: 1_MONTH
+        discountText: discountText
+      properties:
+        key:
+          description: Contract term key
+          enum:
+          - 1_MONTH
+          - 3_MONTHS
+          - 6_MONTHS
+          - 1_YEAR
+          - 2_YEARS
+          - 3_YEARS
+          type: string
+        description:
+          description: Contract term description
+          type: string
+        discountText:
+          description: Discount in percentage
+          type: string
+        discountValue:
+          description: Discount value
+          type: number
+        total:
+          description: Total price with discount
+          type: number
+      title: objectStorageContractTermItem
+      type: object
+    objectStorageUsagePrice:
+      example:
+        price: 3.616076749251911
+        description: description
+        currency: currency
+      properties:
+        description:
+          description: What the usage is
+          type: string
+        price:
+          description: "Price per unit, with up to 5 decimals"
+          type: number
+        currency:
+          description: Price's currency
+          type: string
+      title: objectStorageUsagePrice
+      type: object
+    objectStoragePrice:
+      description: Price details of the Object Storage product
+      example:
+        usagePrices:
+        - price: 3.616076749251911
+          description: description
+          currency: currency
+        - price: 3.616076749251911
+          description: description
+          currency: currency
+        contractTerms:
+        - total: 9.301444243932576
+          description: description
+          discountValue: 7.061401241503109
+          key: 1_MONTH
+          discountText: discountText
+        - total: 9.301444243932576
+          description: description
+          discountValue: 7.061401241503109
+          key: 1_MONTH
+          discountText: discountText
+        total: 2.3021358869347655
+        billingCycle: 1_MONTH
+        contractTerm: 1_MONTH
+        currency: currency
+        setupFee: 5.637376656633329
+      properties:
+        currency:
+          description: Price's currency
+          type: string
+        setupFee:
+          description: Setup fee
+          type: number
+        total:
+          description: "Periodic price for the selected configuration, with the contract\
+            \ term discount applied. Usage is billed on top of it."
+          type: number
+        contractTerm:
+          description: Selected contract term
+          enum:
+          - 1_MONTH
+          - 3_MONTHS
+          - 6_MONTHS
+          - 1_YEAR
+          - 2_YEARS
+          - 3_YEARS
+          type: string
+        contractTerms:
+          description: Available contract terms
+          items:
+            $ref: "#/components/schemas/objectStorageContractTermItem"
+          title: objectStorageContractTerms
+          type: array
+        billingCycle:
+          description: Selected billing cycle
+          enum:
+          - 1_MONTH
+          - 3_MONTHS
+          - 6_MONTHS
+          - 1_YEAR
+          - 2_YEARS
+          - 3_YEARS
+          type: string
+        usagePrices:
+          description: "Prices per unit of usage, billed on top of the total"
+          items:
+            $ref: "#/components/schemas/objectStorageUsagePrice"
+          title: objectStorageUsagePrices
+          type: array
+      title: objectStoragePrice
       type: object
   securitySchemes:
     BearerAuth:

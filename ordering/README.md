@@ -73,9 +73,11 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *OrderingAPI* | [**GetDedicatedServer**](docs/OrderingAPI.md#getdedicatedserver) | **Get** /products/dedicatedServers/{dedicatedServerId} | Get a single dedicated server and its price.
 *OrderingAPI* | [**GetDedicatedServerList**](docs/OrderingAPI.md#getdedicatedserverlist) | **Get** /products/dedicatedServers | List available dedicated server configurations.
+*OrderingAPI* | [**GetObjectStorage**](docs/OrderingAPI.md#getobjectstorage) | **Get** /products/objectStorages/{objectStorageId} | Get an Object Storage product and its price.
 *OrderingAPI* | [**GetVps**](docs/OrderingAPI.md#getvps) | **Get** /products/vps/{vpsId} | Get a single VPS and its price.
 *OrderingAPI* | [**GetVpsList**](docs/OrderingAPI.md#getvpslist) | **Get** /products/vps | Get a list of available VPS products and their prices.
 *OrderingAPI* | [**OrderDedicatedServer**](docs/OrderingAPI.md#orderdedicatedserver) | **Post** /products/dedicatedServers/{dedicatedServerId}/order | Dedicated Server ordering.
+*OrderingAPI* | [**OrderObjectStorage**](docs/OrderingAPI.md#orderobjectstorage) | **Post** /products/objectStorages/{objectStorageId}/order | Object Storage ordering.
 *OrderingAPI* | [**OrderVps**](docs/OrderingAPI.md#ordervps) | **Post** /products/vps/{vpsId}/order | VPS ordering.
 
 
@@ -98,8 +100,17 @@ Class | Method | HTTP request | Description
  - [ErrorResult](docs/ErrorResult.md)
  - [Hdd](docs/Hdd.md)
  - [Metadata](docs/Metadata.md)
+ - [ObjectStorage](docs/ObjectStorage.md)
+ - [ObjectStorageConfigurationOptions](docs/ObjectStorageConfigurationOptions.md)
+ - [ObjectStorageContractTerm](docs/ObjectStorageContractTerm.md)
+ - [ObjectStorageContractTermItem](docs/ObjectStorageContractTermItem.md)
+ - [ObjectStorageLocation](docs/ObjectStorageLocation.md)
+ - [ObjectStoragePrice](docs/ObjectStoragePrice.md)
+ - [ObjectStorageStorageQuantityOption](docs/ObjectStorageStorageQuantityOption.md)
+ - [ObjectStorageUsagePrice](docs/ObjectStorageUsagePrice.md)
  - [Order](docs/Order.md)
  - [OrderDedicatedServerOpts](docs/OrderDedicatedServerOpts.md)
+ - [OrderObjectStorageOpts](docs/OrderObjectStorageOpts.md)
  - [OrderVpsOpts](docs/OrderVpsOpts.md)
  - [ProductDiscounts](docs/ProductDiscounts.md)
  - [ProductPrice](docs/ProductPrice.md)
