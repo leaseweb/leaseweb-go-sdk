@@ -31,6 +31,8 @@ type OrderVpsOpts struct {
 	ServiceLevelAgreement *ServiceLevelAgreement `json:"serviceLevelAgreement,omitempty"`
 	ContractTerm *ContractTerm `json:"contractTerm,omitempty"`
 	BillingCycle *BillingCycle `json:"billingCycle,omitempty"`
+	// Validates the order and reports whether it would be accepted, without creating a contract. Nothing is ordered and nothing is charged.
+	DryRun *bool `json:"dryRun,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -47,6 +49,8 @@ func NewOrderVpsOpts(location string) *OrderVpsOpts {
 	this.ContractTerm = &contractTerm
 	var billingCycle BillingCycle = BILLINGCYCLE__1_MONTH
 	this.BillingCycle = &billingCycle
+	var dryRun bool = false
+	this.DryRun = &dryRun
 	return &this
 }
 
@@ -59,6 +63,8 @@ func NewOrderVpsOptsWithDefaults() *OrderVpsOpts {
 	this.ContractTerm = &contractTerm
 	var billingCycle BillingCycle = BILLINGCYCLE__1_MONTH
 	this.BillingCycle = &billingCycle
+	var dryRun bool = false
+	this.DryRun = &dryRun
 	return &this
 }
 
@@ -278,6 +284,38 @@ func (o *OrderVpsOpts) SetBillingCycle(v BillingCycle) {
 	o.BillingCycle = &v
 }
 
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *OrderVpsOpts) GetDryRun() bool {
+	if o == nil || IsNil(o.DryRun) {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrderVpsOpts) GetDryRunOk() (*bool, bool) {
+	if o == nil || IsNil(o.DryRun) {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *OrderVpsOpts) HasDryRun() bool {
+	if o != nil && !IsNil(o.DryRun) {
+		return true
+	}
+
+	return false
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *OrderVpsOpts) SetDryRun(v bool) {
+	o.DryRun = &v
+}
+
 func (o OrderVpsOpts) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -306,6 +344,9 @@ func (o OrderVpsOpts) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.BillingCycle) {
 		toSerialize["billingCycle"] = o.BillingCycle
+	}
+	if !IsNil(o.DryRun) {
+		toSerialize["dryRun"] = o.DryRun
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -357,6 +398,7 @@ func (o *OrderVpsOpts) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "serviceLevelAgreement")
 		delete(additionalProperties, "contractTerm")
 		delete(additionalProperties, "billingCycle")
+		delete(additionalProperties, "dryRun")
 		o.AdditionalProperties = additionalProperties
 	}
 

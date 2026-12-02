@@ -28,6 +28,8 @@ type OrderDedicatedServerOpts struct {
 	ContractTerm *string `json:"contractTerm,omitempty"`
 	// Operating system option. Defaults to no OS when omitted.
 	OperatingSystem *string `json:"operatingSystem,omitempty"`
+	// Validates the order and reports whether it would be accepted, without creating a contract. Nothing is ordered and nothing is charged.
+	DryRun *bool `json:"dryRun,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,6 +46,8 @@ func NewOrderDedicatedServerOpts(location string) *OrderDedicatedServerOpts {
 	this.ConnectedToAggregationPool = &connectedToAggregationPool
 	var contractTerm string = "1_MONTH"
 	this.ContractTerm = &contractTerm
+	var dryRun bool = false
+	this.DryRun = &dryRun
 	return &this
 }
 
@@ -56,6 +60,8 @@ func NewOrderDedicatedServerOptsWithDefaults() *OrderDedicatedServerOpts {
 	this.ConnectedToAggregationPool = &connectedToAggregationPool
 	var contractTerm string = "1_MONTH"
 	this.ContractTerm = &contractTerm
+	var dryRun bool = false
+	this.DryRun = &dryRun
 	return &this
 }
 
@@ -179,6 +185,38 @@ func (o *OrderDedicatedServerOpts) SetOperatingSystem(v string) {
 	o.OperatingSystem = &v
 }
 
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *OrderDedicatedServerOpts) GetDryRun() bool {
+	if o == nil || IsNil(o.DryRun) {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrderDedicatedServerOpts) GetDryRunOk() (*bool, bool) {
+	if o == nil || IsNil(o.DryRun) {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *OrderDedicatedServerOpts) HasDryRun() bool {
+	if o != nil && !IsNil(o.DryRun) {
+		return true
+	}
+
+	return false
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *OrderDedicatedServerOpts) SetDryRun(v bool) {
+	o.DryRun = &v
+}
+
 func (o OrderDedicatedServerOpts) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -198,6 +236,9 @@ func (o OrderDedicatedServerOpts) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OperatingSystem) {
 		toSerialize["operatingSystem"] = o.OperatingSystem
+	}
+	if !IsNil(o.DryRun) {
+		toSerialize["dryRun"] = o.DryRun
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -246,6 +287,7 @@ func (o *OrderDedicatedServerOpts) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "connectedToAggregationPool")
 		delete(additionalProperties, "contractTerm")
 		delete(additionalProperties, "operatingSystem")
+		delete(additionalProperties, "dryRun")
 		o.AdditionalProperties = additionalProperties
 	}
 

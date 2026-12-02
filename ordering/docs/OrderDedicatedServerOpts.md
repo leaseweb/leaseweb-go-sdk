@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **ConnectedToAggregationPool** | Pointer to **bool** | Whether the server is connected to an aggregation pool | [optional] [default to false]
 **ContractTerm** | Pointer to **string** | The contract term of the server | [optional] [default to "1_MONTH"]
 **OperatingSystem** | Pointer to **string** | Operating system option. Defaults to no OS when omitted. | [optional] 
+**DryRun** | Pointer to **bool** | Validates the order and reports whether it would be accepted, without creating a contract. Nothing is ordered and nothing is charged. | [optional] [default to false]
 
 ## Methods
 
@@ -122,6 +123,31 @@ SetOperatingSystem sets OperatingSystem field to given value.
 `func (o *OrderDedicatedServerOpts) HasOperatingSystem() bool`
 
 HasOperatingSystem returns a boolean if a field has been set.
+
+### GetDryRun
+
+`func (o *OrderDedicatedServerOpts) GetDryRun() bool`
+
+GetDryRun returns the DryRun field if non-nil, zero value otherwise.
+
+### GetDryRunOk
+
+`func (o *OrderDedicatedServerOpts) GetDryRunOk() (*bool, bool)`
+
+GetDryRunOk returns a tuple with the DryRun field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDryRun
+
+`func (o *OrderDedicatedServerOpts) SetDryRun(v bool)`
+
+SetDryRun sets DryRun field to given value.
+
+### HasDryRun
+
+`func (o *OrderDedicatedServerOpts) HasDryRun() bool`
+
+HasDryRun returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -89,6 +89,8 @@ type OrderingAPI interface {
 
 	The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
 
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
+
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param dedicatedServerId The ID of a dedicated server
@@ -104,6 +106,8 @@ type OrderingAPI interface {
 	OrderVps VPS ordering.
 
 	The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
+
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
 
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1014,6 +1018,8 @@ OrderDedicatedServer Dedicated Server ordering.
 
 The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
 
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param dedicatedServerId The ID of a dedicated server
@@ -1193,6 +1199,8 @@ func (r ApiOrderVpsRequest) Execute() (*Order, *http.Response, error) {
 OrderVps VPS ordering.
 
 The Ordering API can only be used by existing, verified Leaseweb customers who are on invoice payment with no prepayment obligation. If you are a new customer, you must first complete the Know Your Customer (KYC) process before you can place orders via API. If you are already on invoice payment but receive an error when placing an order via API, this is likely due to a prepayment requirement on your account. Please contact Leaseweb Sales or Support to have the prepayment obligation removed.
+
+Pass `dryRun` to check an order without placing it. The request is validated the same way, your payment eligibility is checked, and the response comes back with `dryRun: true` and a placeholder `orderId`. No contract is created and nothing is charged.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
