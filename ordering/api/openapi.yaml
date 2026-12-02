@@ -537,6 +537,17 @@ paths:
                   vRam: "6"
                   nvmeStorage: 100 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 3.59
@@ -548,6 +559,17 @@ paths:
                   vRam: "16"
                   nvmeStorage: 200 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 8.09
@@ -559,6 +581,17 @@ paths:
                   vRam: "24"
                   nvmeStorage: 300 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 12.59
@@ -570,6 +603,17 @@ paths:
                   vRam: "48"
                   nvmeStorage: 400 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 23.38
@@ -581,6 +625,17 @@ paths:
                   vRam: "64"
                   nvmeStorage: 500 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 30.59
@@ -592,6 +647,17 @@ paths:
                   vRam: "120"
                   nvmeStorage: 600 GB
                   traffic: 30 TB Volume
+                  location:
+                  - AMS-01
+                  - FRA-01
+                  - LAX-12
+                  - LON-01
+                  - MTL-02
+                  - SFO-12
+                  - SIN-01
+                  - SYD-12
+                  - TYO-11
+                  - WDC-02
                   price:
                     currency: EUR
                     basePrice: 59.39
@@ -1622,6 +1688,9 @@ components:
           basePrice: 0.8008281904610115
         name: name
         nvmeStorage: nvmeStorage
+        location:
+        - location
+        - location
         id: id
         vRam: vRam
         traffic: traffic
@@ -1644,6 +1713,12 @@ components:
         traffic:
           description: Traffic allowance
           type: string
+        location:
+          description: "All locations where the VPS is available, regardless of the\
+            \ API key's entity"
+          items:
+            type: string
+          type: array
         price:
           $ref: "#/components/schemas/vpsListItemPrice"
       type: object
@@ -1662,6 +1737,9 @@ components:
             basePrice: 0.8008281904610115
           name: name
           nvmeStorage: nvmeStorage
+          location:
+          - location
+          - location
           id: id
           vRam: vRam
           traffic: traffic
@@ -1673,6 +1751,9 @@ components:
             basePrice: 0.8008281904610115
           name: name
           nvmeStorage: nvmeStorage
+          location:
+          - location
+          - location
           id: id
           vRam: vRam
           traffic: traffic

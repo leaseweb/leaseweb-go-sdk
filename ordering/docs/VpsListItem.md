@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **VRam** | Pointer to **string** | Virtual RAM in GB | [optional] 
 **NvmeStorage** | Pointer to **string** | NVMe storage capacity | [optional] 
 **Traffic** | Pointer to **string** | Traffic allowance | [optional] 
+**Location** | Pointer to **[]string** | All locations where the VPS is available, regardless of the API key&#39;s entity | [optional] 
 **Price** | Pointer to [**VpsListItemPrice**](VpsListItemPrice.md) |  | [optional] 
 
 ## Methods
@@ -180,6 +181,31 @@ SetTraffic sets Traffic field to given value.
 `func (o *VpsListItem) HasTraffic() bool`
 
 HasTraffic returns a boolean if a field has been set.
+
+### GetLocation
+
+`func (o *VpsListItem) GetLocation() []string`
+
+GetLocation returns the Location field if non-nil, zero value otherwise.
+
+### GetLocationOk
+
+`func (o *VpsListItem) GetLocationOk() (*[]string, bool)`
+
+GetLocationOk returns a tuple with the Location field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocation
+
+`func (o *VpsListItem) SetLocation(v []string)`
+
+SetLocation sets Location field to given value.
+
+### HasLocation
+
+`func (o *VpsListItem) HasLocation() bool`
+
+HasLocation returns a boolean if a field has been set.
 
 ### GetPrice
 
