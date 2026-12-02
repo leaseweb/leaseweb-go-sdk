@@ -614,7 +614,7 @@ components:
         format: date-time
         type: string
       style: form
-    DateFrom:
+    ExportDateFrom:
       description: |
         Filter invoices starting from this date.
         - Format: YYYY-MM-DD
@@ -627,7 +627,7 @@ components:
         format: date
         type: string
       style: form
-    DateTo:
+    ExportDateTo:
       description: |
         Filter invoices starting up to this date.
         - Format: YYYY-MM-DD
@@ -640,7 +640,7 @@ components:
         format: date
         type: string
       style: form
-    Id:
+    InvoiceId:
       description: Invoice Id
       explode: false
       in: path
