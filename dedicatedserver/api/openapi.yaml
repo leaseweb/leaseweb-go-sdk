@@ -5572,6 +5572,13 @@ paths:
         etc. To see which disksets are available in your server check the `/v2/servers/{serverId}`
         endpoint and look for the corresponding diskset id from the hdd array.
 
+        When using software RAID (`raid.type` set to `SW`) you can specify a RAID
+        level per partition with `partitions[].raid.level`. Partitions without a RAID
+        level use the global `raid.level`. The `/boot` partition is never part of a
+        RAID array, so a RAID level is not allowed for it. Each RAID level requires a
+        minimum number of disks: 2 for RAID 0 and RAID 1, 3 for RAID 5 and 4 for
+        RAID 10. Partition RAID levels are not supported with hardware RAID.
+
         For more information about Dedicated Server installation, check our [Knowledge Base article on reinstalling your Dedicated Server](https://kb.leaseweb.com/products/dedicated-server/reinstalling-your-dedicated-server).
       operationId: installOperatingSystem
       parameters:
@@ -5603,10 +5610,15 @@ paths:
                 size: "4096"
               - filesystem: ext4
                 mountpoint: /tmp
+                raid:
+                  level: 0
                 size: "4096"
               - filesystem: ext4
                 mountpoint: /
                 size: '*'
+              raid:
+                level: 1
+                type: SW
               sshKeys: ssh-rsa AAAAB3NzaC1y... user@domain.com
             schema:
               $ref: "#/components/schemas/installOperatingSystemOpts"
@@ -9939,6 +9951,13 @@ components:
       - 5
       - 10
       type: integer
+    installPartition:
+      allOf:
+      - $ref: "#/components/schemas/partition"
+      - properties:
+          raid:
+            $ref: "#/components/schemas/installPartition_allOf_raid"
+      title: installPartition
     raidType:
       description: RAID type to apply. NONE is the equivalent of pass-through mode
         on HW RAID equipped servers
@@ -9970,7 +9989,7 @@ components:
         partitions:
           description: Array of partition objects that should be installed per partition
           items:
-            $ref: "#/components/schemas/partition"
+            $ref: "#/components/schemas/installPartition"
           type: array
         password:
           description: "Server root password. If not provided, it would be automatically\
@@ -12181,6 +12200,16 @@ components:
       - $ref: "#/components/schemas/genericPayload"
       - $ref: "#/components/schemas/rescueModePayload"
       title: jobPayload
+    installPartition_allOf_raid:
+      description: "Software RAID level for this partition. Only allowed when `raid.type`\
+        \ is `SW` and not allowed for the `/boot` partition. If not specified, the\
+        \ partition uses the global `raid.level`"
+      properties:
+        level:
+          $ref: "#/components/schemas/raidLevel"
+      required:
+      - level
+      type: object
     raid:
       description: Contains RAID related information about the installation request
       properties:

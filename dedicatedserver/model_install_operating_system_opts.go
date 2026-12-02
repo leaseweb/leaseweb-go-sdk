@@ -31,7 +31,7 @@ type InstallOperatingSystemOpts struct {
 	// Operating system identifier
 	OperatingSystemId string `json:"operatingSystemId"`
 	// Array of partition objects that should be installed per partition
-	Partitions []Partition `json:"partitions,omitempty"`
+	Partitions []InstallPartition `json:"partitions,omitempty"`
 	// Server root password. If not provided, it would be automatically generated
 	Password *string `json:"password,omitempty"`
 	// Base64 Encoded string containing a valid bash script to be run right after the installation
@@ -221,9 +221,9 @@ func (o *InstallOperatingSystemOpts) SetOperatingSystemId(v string) {
 }
 
 // GetPartitions returns the Partitions field value if set, zero value otherwise.
-func (o *InstallOperatingSystemOpts) GetPartitions() []Partition {
+func (o *InstallOperatingSystemOpts) GetPartitions() []InstallPartition {
 	if o == nil || IsNil(o.Partitions) {
-		var ret []Partition
+		var ret []InstallPartition
 		return ret
 	}
 	return o.Partitions
@@ -231,7 +231,7 @@ func (o *InstallOperatingSystemOpts) GetPartitions() []Partition {
 
 // GetPartitionsOk returns a tuple with the Partitions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *InstallOperatingSystemOpts) GetPartitionsOk() ([]Partition, bool) {
+func (o *InstallOperatingSystemOpts) GetPartitionsOk() ([]InstallPartition, bool) {
 	if o == nil || IsNil(o.Partitions) {
 		return nil, false
 	}
@@ -247,8 +247,8 @@ func (o *InstallOperatingSystemOpts) HasPartitions() bool {
 	return false
 }
 
-// SetPartitions gets a reference to the given []Partition and assigns it to the Partitions field.
-func (o *InstallOperatingSystemOpts) SetPartitions(v []Partition) {
+// SetPartitions gets a reference to the given []InstallPartition and assigns it to the Partitions field.
+func (o *InstallOperatingSystemOpts) SetPartitions(v []InstallPartition) {
 	o.Partitions = v
 }
 

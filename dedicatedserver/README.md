@@ -192,6 +192,8 @@ Class | Method | HTTP request | Description
  - [Hdd](docs/Hdd.md)
  - [InstallOperatingSystemOpts](docs/InstallOperatingSystemOpts.md)
  - [InstallOperatingSystemPayload](docs/InstallOperatingSystemPayload.md)
+ - [InstallPartition](docs/InstallPartition.md)
+ - [InstallPartitionAllOfRaid](docs/InstallPartitionAllOfRaid.md)
  - [Internal](docs/Internal.md)
  - [Ip](docs/Ip.md)
  - [IpList](docs/IpList.md)

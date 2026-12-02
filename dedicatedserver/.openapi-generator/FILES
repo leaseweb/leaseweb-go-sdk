@@ -61,6 +61,8 @@ docs/HardwarePort.md
 docs/Hdd.md
 docs/InstallOperatingSystemOpts.md
 docs/InstallOperatingSystemPayload.md
+docs/InstallPartition.md
+docs/InstallPartitionAllOfRaid.md
 docs/Internal.md
 docs/Ip.md
 docs/IpList.md
@@ -192,6 +194,8 @@ model_hardware_port.go
 model_hdd.go
 model_install_operating_system_opts.go
 model_install_operating_system_payload.go
+model_install_partition.go
+model_install_partition_all_of_raid.go
 model_internal.go
 model_ip.go
 model_ip_list.go

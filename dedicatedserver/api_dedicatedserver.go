@@ -817,6 +817,13 @@ You are now able to target a specific diskset, like SATA1TB, SATA2TB, SSD256GB,
 etc. To see which disksets are available in your server check the `/v2/servers/{serverId}`
 endpoint and look for the corresponding diskset id from the hdd array.
 
+When using software RAID (`raid.type` set to `SW`) you can specify a RAID
+level per partition with `partitions[].raid.level`. Partitions without a RAID
+level use the global `raid.level`. The `/boot` partition is never part of a
+RAID array, so a RAID level is not allowed for it. Each RAID level requires a
+minimum number of disks: 2 for RAID 0 and RAID 1, 3 for RAID 5 and 4 for
+RAID 10. Partition RAID levels are not supported with hardware RAID.
+
 For more information about Dedicated Server installation, check our [Knowledge Base article on reinstalling your Dedicated Server](https://kb.leaseweb.com/products/dedicated-server/reinstalling-your-dedicated-server).
 
 
@@ -9013,6 +9020,13 @@ can be retrieved via the `/v2/operatingSystems/{operatingSystemId}` endpoint.
 You are now able to target a specific diskset, like SATA1TB, SATA2TB, SSD256GB,
 etc. To see which disksets are available in your server check the `/v2/servers/{serverId}`
 endpoint and look for the corresponding diskset id from the hdd array.
+
+When using software RAID (`raid.type` set to `SW`) you can specify a RAID
+level per partition with `partitions[].raid.level`. Partitions without a RAID
+level use the global `raid.level`. The `/boot` partition is never part of a
+RAID array, so a RAID level is not allowed for it. Each RAID level requires a
+minimum number of disks: 2 for RAID 0 and RAID 1, 3 for RAID 5 and 4 for
+RAID 10. Partition RAID levels are not supported with hardware RAID.
 
 For more information about Dedicated Server installation, check our [Knowledge Base article on reinstalling your Dedicated Server](https://kb.leaseweb.com/products/dedicated-server/reinstalling-your-dedicated-server).
 

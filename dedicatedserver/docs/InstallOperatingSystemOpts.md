@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Device** | Pointer to **string** | Block devices in a disk set in which the partitions will be installed. Supported values are any disk set id, SATA_SAS or NVME | [optional] 
 **Hostname** | Pointer to **string** | Hostname to be used in your installation | [optional] 
 **OperatingSystemId** | **string** | Operating system identifier | 
-**Partitions** | Pointer to [**[]Partition**](Partition.md) | Array of partition objects that should be installed per partition | [optional] 
+**Partitions** | Pointer to [**[]InstallPartition**](InstallPartition.md) | Array of partition objects that should be installed per partition | [optional] 
 **Password** | Pointer to **string** | Server root password. If not provided, it would be automatically generated | [optional] 
 **PostInstallScript** | Pointer to **string** | Base64 Encoded string containing a valid bash script to be run right after the installation | [optional] 
 **PowerCycle** | Pointer to **bool** | If true, allows system reboots to happen automatically within the process. Otherwise, you should do them manually | [optional] 
@@ -159,20 +159,20 @@ SetOperatingSystemId sets OperatingSystemId field to given value.
 
 ### GetPartitions
 
-`func (o *InstallOperatingSystemOpts) GetPartitions() []Partition`
+`func (o *InstallOperatingSystemOpts) GetPartitions() []InstallPartition`
 
 GetPartitions returns the Partitions field if non-nil, zero value otherwise.
 
 ### GetPartitionsOk
 
-`func (o *InstallOperatingSystemOpts) GetPartitionsOk() (*[]Partition, bool)`
+`func (o *InstallOperatingSystemOpts) GetPartitionsOk() (*[]InstallPartition, bool)`
 
 GetPartitionsOk returns a tuple with the Partitions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPartitions
 
-`func (o *InstallOperatingSystemOpts) SetPartitions(v []Partition)`
+`func (o *InstallOperatingSystemOpts) SetPartitions(v []InstallPartition)`
 
 SetPartitions sets Partitions field to given value.
 
