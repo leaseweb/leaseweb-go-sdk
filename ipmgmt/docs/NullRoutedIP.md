@@ -14,14 +14,14 @@ Name | Type | Description | Notes
 **UnnulledBy** | **NullableString** | Email address of the user who removed the null route or &#39;LeaseWeb&#39; if null route was removed by LeaseWeb. | 
 **TicketId** | **NullableString** | Reference stored with the null route. | 
 **Comment** | **NullableString** | Comment stored with the null route. | 
-**EquipmentId** | **string** | ID of the equipment which was assigned to the IP at the time of null route creation. | 
+**EquipmentId** | **NullableString** | ID of the equipment which was assigned to the IP at the time of null route creation. | 
 **AssignedContract** | [**NullableAssignedContract**](AssignedContract.md) |  | 
 
 ## Methods
 
 ### NewNullRoutedIP
 
-`func NewNullRoutedIP(id string, ip string, nulledAt time.Time, nulledBy string, nullLevel int32, automatedUnnullingAt NullableTime, unnulledAt NullableTime, unnulledBy NullableString, ticketId NullableString, comment NullableString, equipmentId string, assignedContract NullableAssignedContract, ) *NullRoutedIP`
+`func NewNullRoutedIP(id string, ip string, nulledAt time.Time, nulledBy string, nullLevel int32, automatedUnnullingAt NullableTime, unnulledAt NullableTime, unnulledBy NullableString, ticketId NullableString, comment NullableString, equipmentId NullableString, assignedContract NullableAssignedContract, ) *NullRoutedIP`
 
 NewNullRoutedIP instantiates a new NullRoutedIP object
 This constructor will assign default values to properties that have it defined,
@@ -306,6 +306,16 @@ and a boolean to check if the value has been set.
 SetEquipmentId sets EquipmentId field to given value.
 
 
+### SetEquipmentIdNil
+
+`func (o *NullRoutedIP) SetEquipmentIdNil(b bool)`
+
+ SetEquipmentIdNil sets the value for EquipmentId to be an explicit nil
+
+### UnsetEquipmentId
+`func (o *NullRoutedIP) UnsetEquipmentId()`
+
+UnsetEquipmentId ensures that no value is present for EquipmentId, not even an explicit nil
 ### GetAssignedContract
 
 `func (o *NullRoutedIP) GetAssignedContract() AssignedContract`

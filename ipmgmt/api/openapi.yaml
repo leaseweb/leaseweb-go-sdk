@@ -166,48 +166,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                _metadata:
-                  totalCount: 2
-                  offset: 0
-                  limit: 50
-                ips:
-                - ip: 192.0.2.1
-                  version: 4
-                  type: NORMAL_IP
-                  prefixLength: 32
-                  primary: true
-                  floatingIp: false
-                  reverseLookup: mydomain1.example.com
-                  nullRouted: false
-                  nullLevel: null
-                  unnullingAllowed: false
-                  equipmentId: "1234"
-                  assignedContract:
-                    id: "5643634"
-                  subnet:
-                    id: 192.0.2.0_24
-                    networkIp: 192.0.2.0
-                    prefixLength: 24
-                    gateway: 192.0.2.254
-                - ip: 192.0.2.2
-                  version: 4
-                  type: NORMAL_IP
-                  prefixLength: 32
-                  primary: false
-                  floatingIp: false
-                  reverseLookup: mydomain2.example.com
-                  nullRouted: false
-                  nullLevel: null
-                  unnullingAllowed: false
-                  equipmentId: "1235"
-                  assignedContract:
-                    id: "4363465"
-                  subnet:
-                    id: 192.0.2.0_24
-                    networkIp: 192.0.2.0
-                    prefixLength: 24
-                    gateway: 192.0.2.254
+              examples:
+                default:
+                  $ref: "#/components/examples/getIPListExample"
               schema:
                 $ref: "#/components/schemas/getIPListResult"
           description: ""
@@ -274,25 +235,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                ip: 192.0.2.1
-                version: 4
-                type: NORMAL_IP
-                prefixLength: 32
-                primary: true
-                floatingIp: false
-                reverseLookup: mydomain1.example.com
-                nullRouted: false
-                nullLevel: null
-                unnullingAllowed: false
-                equipmentId: "1234"
-                assignedContract:
-                  id: "5643634"
-                subnet:
-                  id: 192.0.2.0_24
-                  networkIp: 192.0.2.0
-                  prefixLength: 24
-                  gateway: 192.0.2.254
+              examples:
+                default:
+                  $ref: "#/components/examples/ip"
               schema:
                 $ref: "#/components/schemas/ip"
           description: ""
@@ -356,33 +301,18 @@ paths:
       requestBody:
         content:
           application/json:
-            example:
-              reverseLookup: mydomain1.example.com
+            examples:
+              default:
+                $ref: "#/components/examples/updateIPOptsExample"
             schema:
               $ref: "#/components/schemas/updateIPOpts"
       responses:
         "200":
           content:
             application/json:
-              example:
-                ip: 192.0.2.1
-                version: 4
-                type: NORMAL_IP
-                prefixLength: 32
-                primary: true
-                floatingIp: false
-                reverseLookup: mydomain1.example.com
-                nullRouted: false
-                nullLevel: null
-                unnullingAllowed: false
-                equipmentId: "1234"
-                assignedContract:
-                  id: "5643634"
-                subnet:
-                  id: 192.0.2.0_24
-                  networkIp: 192.0.2.0
-                  prefixLength: 24
-                  gateway: 192.0.2.254
+              examples:
+                default:
+                  $ref: "#/components/examples/ip"
               schema:
                 $ref: "#/components/schemas/ip"
           description: ""
@@ -563,12 +493,9 @@ paths:
       requestBody:
         content:
           application/json:
-            example:
-              reverseLookups:
-              - ip: 2001:db8::0
-                reverseLookup: name1.example.com
-              - ip: 2001:db8::1
-                reverseLookup: name2.example.com
+            examples:
+              default:
+                $ref: "#/components/examples/updateReverseLookupRecordsOptsExample"
             schema:
               $ref: "#/components/schemas/updateReverseLookupRecordsOpts"
       responses:
@@ -655,9 +582,8 @@ paths:
           type: string
         style: simple
       responses:
-        "200":
-          content: {}
-          description: Null-route successfully deleted
+        "204":
+          description: Null route successfully deleted
         "401":
           content:
             application/json:
@@ -719,10 +645,9 @@ paths:
       requestBody:
         content:
           application/json:
-            example:
-              automatedUnnullingAt: 2015-06-25T11:13:00Z
-              comment: This IP is evil
-              ticketId: "188612"
+            examples:
+              default:
+                $ref: "#/components/examples/nullRouteIPOptsExample"
             schema:
               $ref: "#/components/schemas/nullRouteIPOpts"
         description: ""
@@ -730,20 +655,9 @@ paths:
         "201":
           content:
             application/json:
-              example:
-                assignedContract:
-                  id: "123456"
-                automatedUnnullingAt: 2015-06-25T11:13:00Z
-                comment: This IP is evil
-                equipmentId: "456"
-                id: "4534536"
-                ip: 192.0.2.1
-                nullLevel: 1
-                nulledAt: 2015-06-28T12:00:00Z
-                nulledBy: john.doe@example.com
-                ticketId: "188612"
-                unnulledAt: null
-                unnulledBy: null
+              examples:
+                default:
+                  $ref: "#/components/examples/nullRoutedIP"
               schema:
                 $ref: "#/components/schemas/nullRoutedIP"
           description: ""
@@ -1020,38 +934,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                _metadata:
-                  totalCount: 2
-                  offset: 0
-                  limit: 50
-                nullroutes:
-                - id: "4534536"
-                  ip: 192.0.2.1
-                  nulledAt: 2015-06-28T12:00:00Z
-                  nulledBy: john.doe@example.com
-                  nullLevel: 1
-                  automatedUnnullingAt: 2015-06-28T13:00:00Z
-                  unnulledAt: null
-                  unnulledBy: null
-                  ticketId: "188612"
-                  comment: This IP is evil
-                  equipmentId: "456"
-                  assignedContract:
-                    id: "123456"
-                - id: "4534535"
-                  ip: 192.0.2.1
-                  nulledAt: 2015-06-27T12:00:00Z
-                  nulledBy: john.doe@example.com
-                  nullLevel: 1
-                  automatedUnnullingAt: 2015-06-27T13:00:00Z
-                  unnulledAt: 2015-06-27T13:00:05Z
-                  unnulledBy: UnnullRunner
-                  ticketId: "188612"
-                  comment: This IP is evil
-                  equipmentId: "456"
-                  assignedContract:
-                    id: "123456"
+              examples:
+                default:
+                  $ref: "#/components/examples/getNullRouteHistoryListResultExample"
               schema:
                 $ref: "#/components/schemas/getNullRouteHistoryListResult"
           description: ""
@@ -1115,20 +1000,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                assignedContract:
-                  id: "123456"
-                automatedUnnullingAt: 2015-06-25T11:13:00Z
-                comment: This IP is evil
-                equipmentId: "456"
-                id: "4534536"
-                ip: 192.0.2.1
-                nullLevel: 1
-                nulledAt: 2015-06-28T12:00:00Z
-                nulledBy: john.doe@example.com
-                ticketId: "188612"
-                unnulledAt: null
-                unnulledBy: null
+              examples:
+                default:
+                  $ref: "#/components/examples/nullRoutedIP"
               schema:
                 $ref: "#/components/schemas/nullRoutedIP"
           description: ""
@@ -1200,20 +1074,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                assignedContract:
-                  id: "123456"
-                automatedUnnullingAt: 2015-06-25T11:13:00Z
-                comment: This IP is evil
-                equipmentId: "456"
-                id: "4534536"
-                ip: 192.0.2.1
-                nullLevel: 1
-                nulledAt: 2015-06-28T12:00:00Z
-                nulledBy: john.doe@example.com
-                ticketId: "188612"
-                unnulledAt: null
-                unnulledBy: null
+              examples:
+                default:
+                  $ref: "#/components/examples/nullRoutedIP"
               schema:
                 $ref: "#/components/schemas/nullRoutedIP"
           description: ""
@@ -1261,6 +1124,140 @@ paths:
       tags:
       - ipmgmt
 components:
+  examples:
+    getIPListExample:
+      summary: Example
+      value:
+        _metadata:
+          totalCount: 2
+          offset: 0
+          limit: 50
+        ips:
+        - ip: 192.0.2.1
+          version: 4
+          type: NORMAL_IP
+          prefixLength: 32
+          primary: true
+          floatingIp: false
+          reverseLookup: mydomain1.example.com
+          nullRouted: false
+          nullLevel: null
+          unnullingAllowed: false
+          equipmentId: "1234"
+          assignedContract:
+            id: "5643634"
+          subnet:
+            id: 192.0.2.0_24
+            networkIp: 192.0.2.0
+            prefixLength: 24
+            gateway: 192.0.2.254
+        - ip: 192.0.2.2
+          version: 4
+          type: NORMAL_IP
+          prefixLength: 32
+          primary: false
+          floatingIp: false
+          reverseLookup: mydomain2.example.com
+          nullRouted: false
+          nullLevel: null
+          unnullingAllowed: false
+          equipmentId: "1235"
+          assignedContract:
+            id: "4363465"
+          subnet:
+            id: 192.0.2.0_24
+            networkIp: 192.0.2.0
+            prefixLength: 24
+            gateway: 192.0.2.254
+    ip:
+      summary: Example
+      value:
+        ip: 192.0.2.1
+        version: 4
+        type: NORMAL_IP
+        prefixLength: 32
+        primary: true
+        floatingIp: false
+        reverseLookup: mydomain1.example.com
+        nullRouted: false
+        nullLevel: null
+        unnullingAllowed: false
+        equipmentId: "1234"
+        assignedContract:
+          id: "5643634"
+        subnet:
+          id: 192.0.2.0_24
+          networkIp: 192.0.2.0
+          prefixLength: 24
+          gateway: 192.0.2.254
+    updateIPOptsExample:
+      summary: Example
+      value:
+        reverseLookup: mydomain1.example.com
+    updateReverseLookupRecordsOptsExample:
+      summary: Example
+      value:
+        reverseLookups:
+        - ip: 2001:db8::0
+          reverseLookup: name1.example.com
+        - ip: 2001:db8::1
+          reverseLookup: name2.example.com
+    nullRouteIPOptsExample:
+      summary: Example
+      value:
+        automatedUnnullingAt: 2015-06-25T11:13:00Z
+        comment: This IP is evil
+        ticketId: "188612"
+    nullRoutedIP:
+      summary: Example
+      value:
+        assignedContract:
+          id: "123456"
+        automatedUnnullingAt: 2015-06-25T11:13:00Z
+        comment: This IP is evil
+        equipmentId: "456"
+        id: "4534536"
+        ip: 192.0.2.1
+        nullLevel: 1
+        nulledAt: 2015-06-28T12:00:00Z
+        nulledBy: john.doe@example.com
+        ticketId: "188612"
+        unnulledAt: null
+        unnulledBy: null
+    getNullRouteHistoryListResultExample:
+      summary: Example
+      value:
+        _metadata:
+          totalCount: 2
+          offset: 0
+          limit: 50
+        nullroutes:
+        - id: "4534536"
+          ip: 192.0.2.1
+          nulledAt: 2015-06-28T12:00:00Z
+          nulledBy: john.doe@example.com
+          nullLevel: 1
+          automatedUnnullingAt: 2015-06-28T13:00:00Z
+          unnulledAt: null
+          unnulledBy: null
+          ticketId: "188612"
+          comment: This IP is evil
+          equipmentId: "456"
+          assignedContract:
+            id: "123456"
+        - id: "4534535"
+          ip: 192.0.2.1
+          nulledAt: 2015-06-27T12:00:00Z
+          nulledBy: john.doe@example.com
+          nullLevel: 1
+          automatedUnnullingAt: 2015-06-27T13:00:00Z
+          unnulledAt: 2015-06-27T13:00:05Z
+          unnulledBy: UnnullRunner
+          ticketId: "188612"
+          comment: This IP is evil
+          equipmentId: "456"
+          assignedContract:
+            id: "123456"
   parameters:
     limit:
       description: Limit the number of results returned.
@@ -1496,6 +1493,7 @@ components:
           type: boolean
         equipmentId:
           description: ID of the equipment using the IP
+          nullable: true
           type: string
         assignedContract:
           $ref: "#/components/schemas/assignedContract"
@@ -1549,10 +1547,7 @@ components:
       type: object
     getIPListResult:
       example:
-        _metadata:
-          offset: 0
-          limit: 5
-          totalCount: 2
+        _metadata: ""
         ips:
         - nullLevel: 1
           subnet:
@@ -1596,7 +1591,8 @@ components:
             $ref: "#/components/schemas/ip"
           type: array
         _metadata:
-          $ref: "#/components/schemas/_metadata"
+          allOf:
+          - $ref: "#/components/schemas/_metadata"
       required:
       - _metadata
       - ips
@@ -1791,6 +1787,7 @@ components:
           description: ID of the equipment which was assigned to the IP at the time
             of null route creation.
           example: "456"
+          nullable: true
           type: string
         assignedContract:
           $ref: "#/components/schemas/assignedContract"

@@ -39,7 +39,7 @@ type Ip struct {
 	// Boolean indicating if the null route can be removed
 	UnnullingAllowed bool `json:"unnullingAllowed"`
 	// ID of the equipment using the IP
-	EquipmentId string `json:"equipmentId"`
+	EquipmentId NullableString `json:"equipmentId"`
 	AssignedContract NullableAssignedContract `json:"assignedContract"`
 	Subnet Subnet `json:"subnet"`
 	AdditionalProperties map[string]interface{}
@@ -51,7 +51,7 @@ type _Ip Ip
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIp(ip string, version ProtocolVersion, type_ IpType, prefixLength int32, primary bool, floatingIp bool, reverseLookup NullableString, nullRouted bool, nullLevel NullableInt32, unnullingAllowed bool, equipmentId string, assignedContract NullableAssignedContract, subnet Subnet) *Ip {
+func NewIp(ip string, version ProtocolVersion, type_ IpType, prefixLength int32, primary bool, floatingIp bool, reverseLookup NullableString, nullRouted bool, nullLevel NullableInt32, unnullingAllowed bool, equipmentId NullableString, assignedContract NullableAssignedContract, subnet Subnet) *Ip {
 	this := Ip{}
 	this.Ip = ip
 	this.Version = version
@@ -328,27 +328,29 @@ func (o *Ip) SetUnnullingAllowed(v bool) {
 }
 
 // GetEquipmentId returns the EquipmentId field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *Ip) GetEquipmentId() string {
-	if o == nil {
+	if o == nil || o.EquipmentId.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.EquipmentId
+	return *o.EquipmentId.Get()
 }
 
 // GetEquipmentIdOk returns a tuple with the EquipmentId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Ip) GetEquipmentIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.EquipmentId, true
+	return o.EquipmentId.Get(), o.EquipmentId.IsSet()
 }
 
 // SetEquipmentId sets field value
 func (o *Ip) SetEquipmentId(v string) {
-	o.EquipmentId = v
+	o.EquipmentId.Set(&v)
 }
 
 // GetAssignedContract returns the AssignedContract field value
@@ -421,7 +423,7 @@ func (o Ip) ToMap() (map[string]interface{}, error) {
 	toSerialize["nullRouted"] = o.NullRouted
 	toSerialize["nullLevel"] = o.NullLevel.Get()
 	toSerialize["unnullingAllowed"] = o.UnnullingAllowed
-	toSerialize["equipmentId"] = o.EquipmentId
+	toSerialize["equipmentId"] = o.EquipmentId.Get()
 	toSerialize["assignedContract"] = o.AssignedContract.Get()
 	toSerialize["subnet"] = o.Subnet
 

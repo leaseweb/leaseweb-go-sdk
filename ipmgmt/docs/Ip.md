@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **NullRouted** | **bool** | Boolean to indicate if the IP is null-routed | [default to false]
 **NullLevel** | **NullableInt32** | Null route level | 
 **UnnullingAllowed** | **bool** | Boolean indicating if the null route can be removed | [default to false]
-**EquipmentId** | **string** | ID of the equipment using the IP | 
+**EquipmentId** | **NullableString** | ID of the equipment using the IP | 
 **AssignedContract** | [**NullableAssignedContract**](AssignedContract.md) |  | 
 **Subnet** | [**Subnet**](Subnet.md) |  | 
 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewIp
 
-`func NewIp(ip string, version ProtocolVersion, type_ IpType, prefixLength int32, primary bool, floatingIp bool, reverseLookup NullableString, nullRouted bool, nullLevel NullableInt32, unnullingAllowed bool, equipmentId string, assignedContract NullableAssignedContract, subnet Subnet, ) *Ip`
+`func NewIp(ip string, version ProtocolVersion, type_ IpType, prefixLength int32, primary bool, floatingIp bool, reverseLookup NullableString, nullRouted bool, nullLevel NullableInt32, unnullingAllowed bool, equipmentId NullableString, assignedContract NullableAssignedContract, subnet Subnet, ) *Ip`
 
 NewIp instantiates a new Ip object
 This constructor will assign default values to properties that have it defined,
@@ -277,6 +277,16 @@ and a boolean to check if the value has been set.
 SetEquipmentId sets EquipmentId field to given value.
 
 
+### SetEquipmentIdNil
+
+`func (o *Ip) SetEquipmentIdNil(b bool)`
+
+ SetEquipmentIdNil sets the value for EquipmentId to be an explicit nil
+
+### UnsetEquipmentId
+`func (o *Ip) UnsetEquipmentId()`
+
+UnsetEquipmentId ensures that no value is present for EquipmentId, not even an explicit nil
 ### GetAssignedContract
 
 `func (o *Ip) GetAssignedContract() AssignedContract`
