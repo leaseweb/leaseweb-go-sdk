@@ -251,6 +251,18 @@ paths:
                 $ref: "#/components/schemas/getReportResult"
           description: |
             OK.
+        "202":
+          content:
+            application/json:
+              example:
+                statusCode: ACCEPTED
+                exceptionMessage: "The requested ticket is archived. It will be unarchived,\
+                  \ so please try again later."
+              schema:
+                $ref: "#/components/schemas/getReportArchivedResult"
+          description: The report is archived. Requesting it starts unarchiving it
+            in the background; poll this endpoint until it responds with `200` and
+            the report details.
         "401":
           content:
             application/json:
@@ -1282,6 +1294,27 @@ components:
           items:
             $ref: "#/components/schemas/message"
           type: array
+      type: object
+    getReportArchivedResult:
+      example:
+        exceptionMessage: "The requested ticket is archived. It will be unarchived,\
+          \ so please try again later."
+        statusCode: ACCEPTED
+      properties:
+        statusCode:
+          description: Always `ACCEPTED` when the requested report is archived.
+          enum:
+          - ACCEPTED
+          example: ACCEPTED
+          type: string
+        exceptionMessage:
+          description: A human-readable explanation that the report is being unarchived.
+          example: "The requested ticket is archived. It will be unarchived, so please\
+            \ try again later."
+          type: string
+      required:
+      - exceptionMessage
+      - statusCode
       type: object
     getReportMessageListResult:
       example:

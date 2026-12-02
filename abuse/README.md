@@ -88,6 +88,7 @@ Class | Method | HTTP request | Description
  - [CreateReportMessageOpts](docs/CreateReportMessageOpts.md)
  - [DetectedDomainNameList](docs/DetectedDomainNameList.md)
  - [ErrorResult](docs/ErrorResult.md)
+ - [GetReportArchivedResult](docs/GetReportArchivedResult.md)
  - [GetReportListResult](docs/GetReportListResult.md)
  - [GetReportMessageListResult](docs/GetReportMessageListResult.md)
  - [GetReportResolutionListResult](docs/GetReportResolutionListResult.md)
